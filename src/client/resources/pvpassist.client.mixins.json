@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.cataclysmiccode.pvpassist.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+  ],
+  "client": [
+    "MixinClientConnection",
+    "MixinMinecraftClient",
+    "MixinKeyboard",
+    "MixinMouse"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
