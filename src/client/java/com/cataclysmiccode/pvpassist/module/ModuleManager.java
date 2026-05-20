@@ -2,6 +2,7 @@ package com.cataclysmiccode.pvpassist.module;
 
 import com.cataclysmiccode.pvpassist.module.impl.AutoTotemModule;
 import com.cataclysmiccode.pvpassist.module.impl.AnchorModule;
+import com.cataclysmiccode.pvpassist.module.impl.ClickDelayModule;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +12,8 @@ public class ModuleManager {
     public ModuleManager() {
         // Register your modules here
         add(new AutoTotemModule());
-        add(new AnchorModule());
+        add(new ClickDelayModule());
+        // add(new AnchorModule());
         // add(new MaceAimModule());
     }
 

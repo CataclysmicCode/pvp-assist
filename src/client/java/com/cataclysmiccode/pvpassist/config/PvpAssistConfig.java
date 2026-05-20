@@ -12,7 +12,7 @@ public class PvpAssistConfig {
     private static final File FILE = new File(FabricLoader.getInstance().getConfigDir().toFile(), "pvpassist.json");
 
     // Autototem
-    public boolean autoTotemEnabled = true;
+    public boolean autoTotemEnabled = false;
     public int safetySlot = 6;
     public int reactionMin = 50;
     public int reactionMax = 100;
@@ -36,6 +36,10 @@ public class PvpAssistConfig {
     public int glowstoneChargeDelay = 60;
     public int explodeSwapDelay = 30;
     public int explodeDelay = 60;
+
+    public boolean clickDelayEnabled = true;
+    public int clickDelayDurationMs = 1000; // Time to block clicks (in milliseconds)
+    public int clickDelayRadius = 15;       // How close the death needs to be (in blocks)
 
     public static PvpAssistConfig INSTANCE = new PvpAssistConfig();
 

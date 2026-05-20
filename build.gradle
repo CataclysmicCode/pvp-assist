@@ -69,18 +69,11 @@ java {
 }
 
 jar {
-<<<<<<< HEAD
-	inputs.property "archivesName", project.base.archivesName
-
-	from("LICENSE") {
-		rename { "${it}_${inputs.properties.archivesName}"}
-=======
 	def projectName = project.name
 	inputs.property "projectName", projectName
 
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
->>>>>>> 1f092688bbe654c7e90ef4fa6f3c2a617f3f749e
 	}
 }
 

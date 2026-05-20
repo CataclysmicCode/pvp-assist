@@ -17,7 +17,7 @@ public class ConfigScreenBuilder {
                 .name(Text.literal("Modules"))
                 .tooltip(Text.literal("Configure pvp assist settings."))
                 
-                // Group 1: Auto Totem
+                // --- Auto Totem ---
                 .group(OptionGroup.createBuilder()
                     .name(Text.literal("Auto Totem"))
                     .description(OptionDescription.of(Text.literal("Advanced ghost retotemer for HT2 PvP.")))
@@ -112,9 +112,11 @@ public class ConfigScreenBuilder {
                         .binding(40, () -> PvpAssistConfig.INSTANCE.restoreMax, val -> PvpAssistConfig.INSTANCE.restoreMax = val)
                         .controller(opt -> IntegerSliderControllerBuilder.create(opt).range(0, 500).step(5))
                         .build())
-
+                    .collapsed(true)
                     .build())
                 
+                // --- Fast Anchor ---
+                /*
                 .group(OptionGroup.createBuilder()
                     .name(Text.literal("Fast Anchor"))
                     .description(OptionDescription.of(Text.literal("Automated anchor placement and detonation.")))
@@ -187,7 +189,47 @@ public class ConfigScreenBuilder {
                             val -> PvpAssistConfig.INSTANCE.explodeDelay = val)
                         .controller(opt -> IntegerSliderControllerBuilder.create(opt).range(0, 200).step(5))
                         .build())
+                    
+                    .collapsed(true)
+                    .build())
+                */
+                
+                // --- Anti-Click ---
+                .group(OptionGroup.createBuilder()
+                    .name(Text.literal("Anti-Click"))
+                    .description(OptionDescription.of(Text.literal("Prevents accidental clicks right after an enemy dies.")))
+                    .collapsed(true)
 
+                    // --- Enable Toggle ---
+                    .option(Option.<Boolean>createBuilder()
+                        .name(Text.literal("Enabled"))
+                        .binding(false, 
+                            () -> PvpAssistConfig.INSTANCE.clickDelayEnabled, 
+                            val -> PvpAssistConfig.INSTANCE.clickDelayEnabled = val)
+                        .controller(BooleanControllerBuilder::create)
+                        .build())
+
+                    // --- Duration Delay ---
+                    .option(Option.<Integer>createBuilder()
+                        .name(Text.literal("Lockout Duration (ms)"))
+                        .description(OptionDescription.of(Text.literal("How long to block mouse clicks after a kill.")))
+                        .binding(1000, 
+                            () -> PvpAssistConfig.INSTANCE.clickDelayDurationMs, 
+                            val -> PvpAssistConfig.INSTANCE.clickDelayDurationMs = val)
+                        .controller(opt -> IntegerSliderControllerBuilder.create(opt).range(0, 3000).step(50))
+                        .build())
+
+                    // --- Radius Check ---
+                    .option(Option.<Integer>createBuilder()
+                        .name(Text.literal("Detection Radius (Blocks)"))
+                        .description(OptionDescription.of(Text.literal("Only trigger if the player dies within this distance.")))
+                        .binding(15, 
+                            () -> PvpAssistConfig.INSTANCE.clickDelayRadius, 
+                            val -> PvpAssistConfig.INSTANCE.clickDelayRadius = val)
+                        .controller(opt -> IntegerSliderControllerBuilder.create(opt).range(1, 50).step(1))
+                        .build())
+                    
+                    .collapsed(true)
                     .build())
                 
                 .build())
