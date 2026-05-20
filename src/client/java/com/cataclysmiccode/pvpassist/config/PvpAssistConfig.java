@@ -38,8 +38,12 @@ public class PvpAssistConfig {
     public int explodeDelay = 60;
 
     public boolean clickDelayEnabled = true;
-    public int clickDelayDurationMs = 1000; // Time to block clicks (in milliseconds)
-    public int clickDelayRadius = 15;       // How close the death needs to be (in blocks)
+    public int clickDelayDurationMs = 1000;
+    public int clickDelayRadius = 15;
+
+    public boolean spammerEnabled = false;
+    public int spammerDelaySeconds = 10;
+    public String spammerRawMessages = "Tpa for free lootdrop!|I'm quitting, tpa for stash givaway!|Pay me up to 150m and i'll double it!";
 
     public static PvpAssistConfig INSTANCE = new PvpAssistConfig();
 

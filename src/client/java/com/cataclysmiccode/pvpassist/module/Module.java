@@ -35,6 +35,7 @@ public abstract class Module {
         } else {
             onDisable();
         }
+        System.out.println("[PvpAssist Debug] ChatSpammer toggle() fired! New State: " + this.isEnabled());
     }
 
     /**
@@ -108,7 +109,7 @@ public abstract class Module {
     
     public boolean isEnabled() { return enabled; }
     public void setEnabled(boolean enabled) { 
-        if (this.enabled != enabled) toggle(); 
+        if (this.enabled != enabled) toggle();
     }
 
     public KeyBinding getKeyBinding() { return keyBinding; }

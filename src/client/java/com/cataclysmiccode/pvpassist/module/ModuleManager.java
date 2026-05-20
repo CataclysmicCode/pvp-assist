@@ -3,6 +3,7 @@ package com.cataclysmiccode.pvpassist.module;
 import com.cataclysmiccode.pvpassist.module.impl.AutoTotemModule;
 import com.cataclysmiccode.pvpassist.module.impl.AnchorModule;
 import com.cataclysmiccode.pvpassist.module.impl.ClickDelayModule;
+import com.cataclysmiccode.pvpassist.module.impl.ChatSpammerModule;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +14,7 @@ public class ModuleManager {
         // Register your modules here
         add(new AutoTotemModule());
         add(new ClickDelayModule());
+        add(new ChatSpammerModule());
         // add(new AnchorModule());
         // add(new MaceAimModule());
     }

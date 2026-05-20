@@ -5,6 +5,7 @@ import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
+import dev.isxander.yacl3.api.controller.StringControllerBuilder;
 
 public class ConfigScreenBuilder {
 
@@ -230,6 +231,40 @@ public class ConfigScreenBuilder {
                         .build())
                     
                     .collapsed(true)
+                    .build())
+                
+                // --- Chat Spammer ---
+                .group(OptionGroup.createBuilder()
+                    .name(Text.literal("Attention Attractor"))
+                    .description(OptionDescription.of(Text.literal("Cycles through custom chat statements at an interval.")))
+                    .collapsed(true) // Starts folded/closed by default
+
+                    .option(Option.<Boolean>createBuilder()
+                        .name(Text.literal("Enabled"))
+                        .binding(false, 
+                            () -> PvpAssistConfig.INSTANCE.spammerEnabled, 
+                            val -> PvpAssistConfig.INSTANCE.spammerEnabled = val)
+                        .controller(BooleanControllerBuilder::create)
+                        .build())
+
+                    .option(Option.<Integer>createBuilder()
+                        .name(Text.literal("Broadcast Interval (Seconds)"))
+                        .description(OptionDescription.of(Text.literal("How long to wait between sending each message.")))
+                        .binding(10, 
+                            () -> PvpAssistConfig.INSTANCE.spammerDelaySeconds, 
+                            val -> PvpAssistConfig.INSTANCE.spammerDelaySeconds = val)
+                        .controller(opt -> IntegerSliderControllerBuilder.create(opt).range(1, 60).step(1))
+                        .build())
+
+                    .option(Option.<String>createBuilder()
+                        .name(Text.literal("Messages (Split with | )"))
+                        .description(OptionDescription.of(Text.literal("Type your phrases separated by a '|'. Example: Hello|Goodbye|GG")))
+                        .binding("Message 1|Message 2", 
+                            () -> PvpAssistConfig.INSTANCE.spammerRawMessages, 
+                            val -> PvpAssistConfig.INSTANCE.spammerRawMessages = val)
+                        .controller(StringControllerBuilder::create)
+                        .build())
+
                     .build())
                 
                 .build())

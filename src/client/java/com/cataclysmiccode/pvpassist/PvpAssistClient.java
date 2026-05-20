@@ -29,23 +29,26 @@ public class PvpAssistClient implements ClientModInitializer {
             // 1. Get the AutoTotem module to check priority
             // Assuming you have a way to find it, or use your manager:
             Module totem = moduleManager.getModuleByName("AutoTotem");
+            Module chatSpammer = moduleManager.getModuleByName("ChatSpammer");
             boolean totemExecuting = (totem instanceof AutoTotemModule atm) && atm.isExecuting;
 
             moduleManager.getModules().forEach(module -> {
                 KeyBinding kb = module.getKeyBinding();
-                
-                if (kb != null) {
-                    // Priority Check: If totem is working, we force everything else OFF
-                    if (totemExecuting && module != totem) {
-                        if (module.isEnabled()) module.setEnabled(false);
-                        return;
+
+                if (totemExecuting && module != totem) {
+                    if (module.isEnabled()) module.setEnabled(false);
+                    return;
+                } else {
+                    if (kb != null) {
+                        if (kb.isPressed()) {
+                            if (!module.isEnabled()) module.setEnabled(true);
+                        } else {
+                            if (module.isEnabled()) module.setEnabled(false);
+                        }
                     }
 
-                    // Logic for "Hold to Enable" modules (like Anchors)
-                    if (kb.isPressed()) {
-                        if (!module.isEnabled()) module.setEnabled(true);
-                    } else {
-                        if (module.isEnabled()) module.setEnabled(false);
+                    if (module == chatSpammer) {
+                        module.setEnabled(PvpAssistConfig.INSTANCE.spammerEnabled);
                     }
                 }
 
