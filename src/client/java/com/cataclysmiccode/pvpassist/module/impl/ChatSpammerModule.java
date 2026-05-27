@@ -43,9 +43,10 @@ public class ChatSpammerModule extends Module {
 
         if (!messageToSend.isEmpty()) {
             // Enforce vanilla chat character limits
+            /*
             if (messageToSend.length() > 256) {
                 messageToSend = messageToSend.substring(0, 256);
-            }
+            }*/
 
             if (mc.player != null && mc.player.networkHandler != null) {
                 // Dynamically route commands vs normal chat

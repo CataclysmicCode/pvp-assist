@@ -267,8 +267,55 @@ public class ConfigScreenBuilder {
 
                     .build())
                 
-                .build())
+                // --- TpaHere Cycle ---
+                /*
+                .group(OptionGroup.createBuilder()
+                    .name(Text.literal("TpaHere Cycle"))
+                    .description(OptionDescription.of(Text.literal("Automatically /tpahere's everyone on the server alphabetically.")))
+                    .collapsed(true)
 
+                    // --- Master Enable Toggle ---
+                    .option(Option.<Boolean>createBuilder()
+                        .name(Text.literal("Enabled"))
+                        .binding(false, 
+                            () -> PvpAssistConfig.INSTANCE.tpahereEnabled, 
+                            val -> PvpAssistConfig.INSTANCE.tpahereEnabled = val)
+                        .controller(BooleanControllerBuilder::create)
+                        .build())
+
+                    // --- Command Interval Slider (The Slow TPA Delay) ---
+                    .option(Option.<Integer>createBuilder()
+                        .name(Text.literal("TpaHere Delay (Seconds)"))
+                        .binding(10, 
+                            () -> PvpAssistConfig.INSTANCE.tpahereDelaySeconds, 
+                            val -> PvpAssistConfig.INSTANCE.tpahereDelaySeconds = val)
+                        .controller(opt -> IntegerSliderControllerBuilder.create(opt).range(1, 60).step(1))
+                        .build())
+
+                    // --- Packet Scan Delay Slider (The Fast Search Delay) ---
+                    .option(Option.<Integer>createBuilder()
+                        .name(Text.literal("Scan Speed Throttle (ms)"))
+                        .description(OptionDescription.of(Text.literal("How long to wait between scanning empty prefixes. Lower = Faster, Higher = Safer.")))
+                        .binding(200, 
+                            () -> PvpAssistConfig.INSTANCE.tpahereScanDelayMs, 
+                            val -> PvpAssistConfig.INSTANCE.tpahereScanDelayMs = val)
+                        .controller(opt -> IntegerSliderControllerBuilder.create(opt).range(50, 1000).step(25))
+                        .build())
+
+                    // --- Live Progress Search Prefix Input Field ---
+                    .option(Option.<String>createBuilder()
+                        .name(Text.literal("Current Alphabet Index Prefix"))
+                        .description(OptionDescription.of(Text.literal("The string the scraper engine is on. Type 'aaa' to reset back to the start!")))
+                        .binding("aaa", 
+                            () -> PvpAssistConfig.INSTANCE.tpahereCurrentPrefix, 
+                            val -> PvpAssistConfig.INSTANCE.tpahereCurrentPrefix = val.toLowerCase().replaceAll("[^a-z]", ""))
+                        .controller(StringControllerBuilder::create)
+                        .build())
+
+                    .build())
+                */
+               
+            .build())
             .save(PvpAssistConfig::save)
             .build()
             .generateScreen(parent);

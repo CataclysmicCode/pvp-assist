@@ -30,6 +30,7 @@ public class PvpAssistClient implements ClientModInitializer {
             // Assuming you have a way to find it, or use your manager:
             Module totem = moduleManager.getModuleByName("AutoTotem");
             Module chatSpammer = moduleManager.getModuleByName("ChatSpammer");
+            Module tpaHere = moduleManager.getModuleByName("TpaHere");
             boolean totemExecuting = (totem instanceof AutoTotemModule atm) && atm.isExecuting;
 
             moduleManager.getModules().forEach(module -> {
@@ -49,6 +50,9 @@ public class PvpAssistClient implements ClientModInitializer {
 
                     if (module == chatSpammer) {
                         module.setEnabled(PvpAssistConfig.INSTANCE.spammerEnabled);
+                    }
+                    if (module == tpaHere) {
+                        module.setEnabled(PvpAssistConfig.INSTANCE.tpahereEnabled);
                     }
                 }
 

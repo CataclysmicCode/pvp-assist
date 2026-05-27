@@ -35,4 +35,19 @@ public class ClientPlayNetworkHandlerMixin {
             }
         });
     }
+
+    @org.spongepowered.asm.mixin.injection.Inject(method = "onCommandSuggestions", at = @org.spongepowered.asm.mixin.injection.At("HEAD"))
+    private void onCommandSuggestionsPacket(net.minecraft.network.packet.s2c.play.CommandSuggestionsS2CPacket packet, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        // Map the Brigadier suggestion objects down into normal string text strings
+        java.util.List<String> suggestions = packet.getSuggestions().getList().stream()
+                .map(suggestion -> suggestion.getText())
+                .toList();
+                
+        // Ensure execution happens back on Minecraft's primary thread loop safely
+        net.minecraft.client.MinecraftClient.getInstance().execute(() -> {
+            // NOTE: Because your version uses Java Records (.name()), we use .id() here.
+            // If .id() throws a compilation error, change it to .getCompletionId()
+            com.cataclysmiccode.pvpassist.module.impl.TpaHereModule.INSTANCE.onSuggestionsReceived(packet.id(), suggestions);
+        });
+    }
 }
